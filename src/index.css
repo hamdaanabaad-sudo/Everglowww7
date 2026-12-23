@@ -1,0 +1,228 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --color-pine-deep: #0B1914;
+  --color-pine-surface: #122720;
+  --color-pine-elevated: #18342B;
+  --color-brass-gold: #E2B45A;
+  --color-brass-soft: #F2D28B;
+  --color-cranberry: #C23B3B;
+  --color-ivory: #F5EFE2;
+  --color-parchment: #FBF7EF;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: #0B1914;
+    color: #F5EFE2;
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Twinkling lights animations */
+@keyframes light-twinkle {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.35;
+    transform: scale(0.84);
+  }
+}
+
+@keyframes light-breathe {
+  0%, 100% {
+    opacity: 1;
+    filter: brightness(1.18);
+  }
+  50% {
+    opacity: 0.55;
+    filter: brightness(0.8);
+  }
+}
+
+@keyframes light-cascade {
+  0%, 100% {
+    opacity: 0.28;
+    transform: scale(0.85);
+  }
+  20%, 35% {
+    opacity: 1;
+    transform: scale(1.14);
+  }
+}
+
+@keyframes topper-glow {
+  0%, 100% {
+    opacity: 0.85;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.06);
+  }
+}
+
+@keyframes hearth-flicker {
+  0%, 100% {
+    opacity: 0.24;
+  }
+  33% {
+    opacity: 0.34;
+  }
+  66% {
+    opacity: 0.2;
+  }
+}
+
+@keyframes gift-rattle {
+  0%, 100% { transform: rotate(0deg) translateY(0); }
+  15% { transform: rotate(-6deg) translateY(-2px); }
+  30% { transform: rotate(6deg) translateY(-3px); }
+  45% { transform: rotate(-5deg) translateY(-1px); }
+  60% { transform: rotate(4deg) translateY(-2px); }
+  75% { transform: rotate(-2deg) translateY(0); }
+}
+
+@keyframes gift-drop {
+  0% {
+    opacity: 0;
+    transform: translateY(-28px) scale(0.86);
+  }
+  65% {
+    opacity: 1;
+    transform: translateY(3px) scale(1.04);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes card-reveal {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes ornament-pop {
+  0% {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+@keyframes modal-in {
+  0% {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.anim-twinkle {
+  animation: light-twinkle var(--dur, 2.2s) ease-in-out var(--delay, 0s) infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.anim-breathe {
+  animation: light-breathe 3.6s ease-in-out infinite;
+}
+
+.anim-cascade {
+  animation: light-cascade 2.8s ease-in-out var(--delay, 0s) infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.anim-topper {
+  animation: topper-glow 3.4s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.anim-hearth {
+  animation: hearth-flicker 4.5s ease-in-out infinite;
+}
+
+.anim-gift-rattle {
+  animation: gift-rattle 0.55s cubic-bezier(0.36, 0.07, 0.19, 0.97);
+}
+
+.anim-gift-drop {
+  animation: gift-drop 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.anim-card-reveal {
+  animation: card-reveal 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.anim-ornament-pop {
+  animation: ornament-pop 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.anim-modal-in {
+  animation: modal-in 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Custom subtle scrollbars for studio drawers */
+.subtle-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+.subtle-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.subtle-scroll::-webkit-scrollbar-thumb {
+  background: rgba(245, 239, 226, 0.16);
+  border-radius: 9999px;
+}
+.subtle-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(245, 239, 226, 0.28);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anim-twinkle,
+  .anim-breathe,
+  .anim-cascade,
+  .anim-topper,
+  .anim-hearth,
+  .anim-gift-rattle,
+  .anim-gift-drop,
+  .anim-card-reveal,
+  .anim-ornament-pop,
+  .anim-modal-in {
+    animation: none !important;
+  }
+}

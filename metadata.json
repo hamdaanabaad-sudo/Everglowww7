@@ -1,0 +1,6 @@
+{
+  "name": "Everglow",
+  "description": "Decorate your own Christmas tree with custom ornaments and twinkling lights, share your link, and receive customizable gifts and holiday messages to unwrap on Christmas Day.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
